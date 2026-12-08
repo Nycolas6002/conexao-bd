@@ -1,423 +1,348 @@
 
--- =====================================================
--- POVOAMENTO DO BANCO: PROTECAO ANIMAL
--- =====================================================
-
-
--- =====================================================
--- 1. ORGANIZACAO
--- =====================================================
-
 INSERT INTO organizacao
 (nome, cnpj, email, telefone, endereco, ativa)
 VALUES
-('Amigos dos Animais', '12.345.678/0001-90',
- 'contato@amigos.org.br', '(85) 3333-1000',
- 'Rua das Flores, 100 - Fortaleza - CE', TRUE),
+('Anjos de Quatro Patas', '45.678.901/0001-23',
+ 'contato@anjos4patas.org.br', '(85) 3333-4000',
+ 'Av. Bezerra de Menezes, 420 - Fortaleza - CE', TRUE),
 
-('Patinhas Felizes', '23.456.789/0001-01',
- 'contato@patinhas.org.br', '(85) 3333-2000',
- 'Avenida Central, 250 - Quixadá - CE', TRUE),
+('Santuário Animal Cariri', '56.789.012/0001-34',
+ 'contato@santuariocariri.org.br', '(88) 3333-5000',
+ 'Rua São Pedro, 310 - Juazeiro do Norte - CE', TRUE);
 
-('Vida Animal', '34.567.890/0001-12',
- 'contato@vidaanimal.org.br', '(88) 3333-3000',
- 'Rua Principal, 80 - Sobral - CE', TRUE);
-
-
--- =====================================================
--- 2. USUARIO
--- =====================================================
 
 INSERT INTO usuario
 (nome, cpf, email, senha, tipo_perfil, data_nascimento, id_organizacao)
 VALUES
-('Carlos Mendes', '111.111.111-11',
- 'carlos@email.com', 'senha123', 'Administrador',
- '1990-05-10', 1),
+('Beatriz Nogueira', '101.202.303-44',
+ 'beatriz@email.com', 'senha123', 'Representante de Organização',
+ '1991-04-18', 4),
 
-('Ana Paula Souza', '222.222.222-22',
- 'ana@email.com', 'senha123', 'Representante de Organização',
- '1988-03-15', 1),
+('Thiago Vasconcelos', '202.303.404-55',
+ 'thiago@email.com', 'senha123', 'Voluntário',
+ '1998-09-30', 4),
 
-('Pedro Henrique', '333.333.333-33',
- 'pedro@email.com', 'senha123', 'Protetor Independente',
- '1995-08-20', NULL),
+('Camila Torres', '303.404.505-66',
+ 'camila.torres@email.com', 'senha123', 'Representante de Organização',
+ '1986-12-03', 5),
 
-('Mariana Costa', '444.444.444-44',
- 'mariana@email.com', 'senha123', 'Representante de Organização',
- '1992-11-25', 2),
+('Diego Cavalcante', '404.505.606-77',
+ 'diego@email.com', 'senha123', 'Protetor Independente',
+ '1994-07-14', NULL),
 
-('Lucas Ferreira', '555.555.555-55',
- 'lucas@email.com', 'senha123', 'Voluntário',
- '2000-02-12', 2);
-
-
--- =====================================================
--- 3. ADOTANTE
--- =====================================================
+('Larissa Monteiro', '505.606.707-88',
+ 'larissa@email.com', 'senha123', 'Voluntário',
+ '2001-01-25', 3);
 
 INSERT INTO adotante
 (nome, cpf, data_nascimento, email, telefone, espaco_disponivel)
 VALUES
-('Roberto Almeida', '666.666.666-66',
- '1990-04-12', 'roberto@email.com',
- '(85) 99999-1001', 'Casa com quintal amplo'),
+('Marcelo Barbosa', '606.707.808-99',
+ '1985-03-11', 'marcelo@email.com',
+ '(85) 99999-1005', 'Casa com quintal murado'),
 
-('Fernanda Lima', '777.777.777-77',
- '1995-09-22', 'fernanda@email.com',
- '(85) 99999-1002', 'Apartamento com varanda'),
+('Patrícia Gomes', '707.808.909-00',
+ '1997-08-29', 'patricia@email.com',
+ '(85) 99999-1006', 'Apartamento telado'),
 
-('Juliana Martins', '888.888.888-88',
- '1987-06-18', 'juliana@email.com',
- '(88) 99999-1003', 'Casa com área externa'),
+('Eduardo Teixeira', '808.909.010-11',
+ '1982-11-19', 'eduardo@email.com',
+ '(88) 99999-1007', 'Sítio cercado'),
 
-('Rafael Oliveira', '999.999.999-99',
- '1993-12-05', 'rafael@email.com',
- '(85) 99999-1004', 'Casa com quintal');
+('Vanessa Rocha', '909.010.121-22',
+ '1996-05-04', 'vanessa@email.com',
+ '(88) 99999-1008', 'Casa com área interna e externa'),
+
+('Gustavo Pinto', '010.121.232-33',
+ '1991-10-15', 'gustavo@email.com',
+ '(85) 99999-1009', 'Apartamento amplo com varanda telada');
 
 
--- =====================================================
--- 4. ABRIGO
--- =====================================================
 
 INSERT INTO abrigo
 (nome, endereco, capacidade_maxima, contato, id_organizacao)
 VALUES
-('Abrigo Central',
- 'Rua das Flores, 150 - Fortaleza - CE',
- 50, '(85) 3333-1001', 1),
+('Recanto dos Anjos',
+ 'Rua Padre Cícero, 510 - Fortaleza - CE',
+ 60, '(85) 3333-4001', 4),
 
-('Lar dos Bichos',
- 'Avenida Central, 300 - Quixadá - CE',
- 35, '(85) 3333-2001', 2),
-
-('Abrigo Vida Nova',
- 'Rua Principal, 90 - Sobral - CE',
- 40, '(88) 3333-3001', 3);
-
-
--- =====================================================
--- 5. VETERINARIO
--- =====================================================
+('Abrigo Cariri Esperança',
+ 'Av. Castelo Branco, 1200 - Juazeiro do Norte - CE',
+ 45, '(88) 3333-5001', 5);
 
 INSERT INTO veterinario
 (nome, crmv, uf_crmv, telefone, email, ativo)
 VALUES
-('Dra. Camila Ribeiro', '12345', 'CE',
- '(85) 98888-1001', 'camila@vet.com', TRUE),
+('Dr. Rafael Sampaio', '45678', 'CE',
+ '(85) 98888-1004', 'rafael@vet.com', TRUE),
 
-('Dr. João Pedro', '23456', 'CE',
- '(85) 98888-1002', 'joao@vet.com', TRUE),
+('Dra. Helena Farias', '56789', 'CE',
+ '(88) 98888-1005', 'helena@vet.com', TRUE);
 
-('Dra. Mariana Alves', '34567', 'CE',
- '(88) 98888-1003', 'mariana@vet.com', TRUE);
-
-
--- =====================================================
--- 6. CATALOGO_SAUDE
--- =====================================================
 
 INSERT INTO catalogo_saude
 (nome, tipo, fabricante, restricoes_uso, ativo)
 VALUES
-('Vacina Antirrábica', 'Vacina',
- 'Laboratório Vet', 'Aplicação conforme orientação veterinária', TRUE),
+('Vermífugo Felino', 'Medicamento',
+ 'Pet Saúde', 'Dosagem conforme peso do gato', TRUE),
 
-('Vacina V10', 'Vacina',
- 'Laboratório Animal', 'Indicada para cães', TRUE),
+('Antipulgas e Carrapatos Oral', 'Medicamento',
+ 'Vet Farma', 'Não administrar em filhotes com menos de 8 semanas', TRUE),
 
-('Vacina Tríplice Felina', 'Vacina',
- 'Laboratório Pet', 'Indicada para gatos', TRUE),
+('Vacina V8', 'Vacina',
+ 'Laboratório Vet', 'Indicada para cães em esquema inicial ou reforço', TRUE),
 
-('Vermífugo Canino', 'Medicamento',
- 'Vet Farma', 'Dosagem conforme peso do animal', TRUE),
-
-('Antibiótico Veterinário', 'Medicamento',
- 'Animal Farma', 'Utilizar sob prescrição veterinária', TRUE),
-
-('Anti-inflamatório Veterinário', 'Medicamento',
- 'Pet Saúde', 'Utilizar sob orientação veterinária', TRUE);
+('Colírio Antibiótico Veterinário', 'Medicamento',
+ 'Animal Farma', 'Uso tópico ocular sob prescrição', TRUE);
 
 
--- =====================================================
--- 7. ANIMAL
--- =====================================================
 
 INSERT INTO animal
 (especie, raca, sexo, castrado, idade_aproximada,
  fotografia, situacao, estado_saude,
  id_abrigo, id_usuario_responsavel, id_organizacao_responsavel)
 VALUES
-('Cachorro', 'Vira-lata', 'Macho', TRUE,
- '2 anos', 'rex.jpg', 'disponível para adoção',
- 'Saudável e vacinado', 1, 2, NULL),
+('Gato', 'SRD (Sem Raça Definida)', 'Macho', TRUE,
+ '3 anos', 'simba.jpg', 'disponível para adoção',
+ 'Saudável, vermifugado e vacinado', 4, 6, NULL),
 
-('Gato', 'Siamês', 'Fêmea', FALSE,
- '1 ano', 'luna.jpg', 'em tratamento',
- 'Em recuperação de infecção', 2, 4, NULL),
+('Cachorro', 'Pinscher', 'Fêmea', TRUE,
+ '4 anos', 'nina.jpg', 'disponível para adoção',
+ 'Saudável e dócil', 2, NULL, 2),
 
-('Cachorro', 'Labrador', 'Macho', TRUE,
- '3 anos', 'thor.jpg', 'adotado',
- 'Saudável', NULL, 1, NULL),
+('Gato', 'Maine Coon', 'Macho', FALSE,
+ '8 meses', 'oliver.jpg', 'em tratamento',
+ 'Em tratamento de conjuntivite e desnutrição leve', 5, 8, NULL),
 
-('Gato', 'Persa', 'Fêmea', FALSE,
- '4 anos', 'mel.jpg', 'falecido',
- 'Óbito registrado', 3, NULL, 3),
+('Cachorro', 'Pastor Alemão', 'Macho', TRUE,
+ '5 anos', 'zeus.jpg', 'adotado',
+ 'Saudável', NULL, 9, NULL),
 
-('Cachorro', 'Poodle', 'Macho', TRUE,
- '5 anos', 'bobby.jpg', 'resgatado',
- 'Em boas condições de saúde', 1, 3, NULL),
+('Cachorro', 'Beagle', 'Fêmea', TRUE,
+ '2 anos', 'amora.jpg', 'disponível para adoção',
+ 'Saudável e castrada', 4, NULL, 4),
 
-('Cachorro', 'Golden Retriever', 'Fêmea', TRUE,
- '2 anos', 'belinha.jpg', 'adotado',
- 'Saudável e vacinada', NULL, NULL, 2);
+('Gato', 'Angorá', 'Fêmea', TRUE,
+ '6 anos', 'mimi.jpg', 'resgatado',
+ 'Em observação após resgate', 5, 8, NULL),
+
+('Cachorro', 'Dachshund', 'Macho', FALSE,
+ '1 ano', 'tobias.jpg', 'em tratamento',
+ 'Recuperando-se de fratura na pata traseira', 1, 2, NULL),
+
+('Gato', 'SRD (Sem Raça Definida)', 'Fêmea', FALSE,
+ '2 anos', 'jade.jpg', 'falecido',
+ 'Óbito registrado após atropelamento', 4, NULL, 4);
 
 
--- =====================================================
--- 8. SOLICITACAO_ADOCAO
--- =====================================================
 
 INSERT INTO solicitacao_adocao
 (id_adotante, id_animal, data_registro, situacao, observacoes)
 VALUES
-(1, 1, '2026-11-10', 'pendente',
- 'Interessado em adotar o animal.'),
+(5, 10, '2026-10-28', 'aprovada',
+ 'Quintal totalmente murado e aprovado na visita.'),
 
-(2, 3, '2026-10-15', 'aprovada',
- 'Adotante aprovado após avaliação.'),
+(6, 7, '2026-11-15', 'pendente',
+ 'Apartamento possui redes de proteção instaladas.'),
 
-(3, 2, '2026-11-12', 'recusada',
- 'Solicitação recusada após avaliação.'),
+(7, 8, '2026-11-18', 'pendente',
+ 'Aguardando entrevista com a equipe do abrigo.'),
 
-(4, 6, '2026-10-20', 'aprovada',
- 'Adotante aprovado para adoção.');
+(8, 11, '2026-11-20', 'em análise',
+ 'Documentação enviada, aguardando validação.'),
 
+(9, 7, '2026-11-14', 'recusada',
+ 'Candidato desistiu durante o processo.'),
 
--- =====================================================
--- 9. HISTORICO_SOLICITACAO_ADOCAO
--- =====================================================
+(5, 8, '2026-11-22', 'pendente',
+ 'Interesse em adotar segundo animal para companhia.');
+
 
 INSERT INTO historico_solicitacao_adocao
 (id_solicitacao, situacao_anterior, nova_situacao, data_hora)
 VALUES
-(1, NULL, 'pendente', '2026-11-10 09:30:00'),
+(5, NULL, 'pendente', '2026-10-28 10:00:00'),
+(5, 'pendente', 'aprovada', '2026-10-30 16:20:00'),
+(6, NULL, 'pendente', '2026-11-15 11:10:00'),
+(7, NULL, 'pendente', '2026-11-18 09:45:00'),
+(8, 'pendente', 'em análise', '2026-11-21 14:00:00'),
+(9, 'pendente', 'recusada', '2026-11-16 17:30:00'),
+(10, NULL, 'pendente', '2026-11-22 13:15:00');
 
-(2, 'pendente', 'aprovada', '2026-10-16 14:00:00'),
-
-(3, NULL, 'recusada', '2026-11-13 10:00:00'),
-
-(4, 'pendente', 'aprovada', '2026-10-21 15:30:00');
-
-
--- =====================================================
--- 10. ADOCAO
--- =====================================================
 
 INSERT INTO adocao
 (id_animal, id_adotante, id_solicitacao, data_adocao)
 VALUES
-(3, 2, 2, '2026-10-18'),
-
-(6, 4, 4, '2026-10-25');
+(10, 5, 5, '2026-11-02');
 
 
--- =====================================================
--- 11. HISTORICO_SITUACAO
--- =====================================================
 
 INSERT INTO historico_situacao
 (id_animal, situacao_anterior, nova_situacao, data_hora, observacoes)
 VALUES
-(1, 'resgatado', 'disponível para adoção',
- '2026-11-05 10:00:00', 'Animal liberado para adoção.'),
+(7, 'resgatado', 'disponível para adoção',
+ '2026-11-10 09:00:00', 'Liberado após protocolo vacinal completo.'),
 
-(2, 'resgatado', 'em tratamento',
- '2026-11-06 11:30:00', 'Início do tratamento veterinário.'),
+(8, 'resgatado', 'disponível para adoção',
+ '2026-11-12 14:30:00', 'Animal castrado e apto para adoção.'),
 
-(3, 'disponível para adoção', 'adotado',
- '2026-10-18 16:00:00', 'Adoção concluída.'),
+(9, 'resgatado', 'em tratamento',
+ '2026-11-14 10:15:00', 'Iniciado tratamento ocular e nutricional.'),
 
-(4, 'em tratamento', 'falecido',
- '2026-10-12 08:00:00', 'Óbito registrado.'),
+(10, 'disponível para adoção', 'adotado',
+ '2026-11-02 15:00:00', 'Termo de adoção assinado por Marcelo Barbosa.'),
 
-(6, 'disponível para adoção', 'adotado',
- '2026-10-25 14:00:00', 'Adoção concluída.');
+(11, 'resgatado', 'disponível para adoção',
+ '2026-11-16 11:00:00', 'Liberado para adoção após quarentena.'),
 
+(13, 'resgatado', 'em tratamento',
+ '2026-11-19 16:40:00', 'Imobilização e analgesia iniciadas.'),
 
--- =====================================================
--- 12. RESGATE
--- =====================================================
+(14, 'resgatado', 'em tratamento',
+ '2026-11-05 08:20:00', 'Entrada em estado crítico após atropelamento.'),
+
+(14, 'em tratamento', 'falecido',
+ '2026-11-06 07:10:00', 'Não resistiu aos ferimentos internos.');
+
 
 INSERT INTO resgate
 (id_animal, endereco, data_resgate, responsaveis_envolvidos, condicoes_iniciais)
 VALUES
-(1, 'Rua das Palmeiras, 100 - Fortaleza - CE',
- '2026-11-01', 'Carlos Mendes e Ana Paula Souza',
- 'Animal encontrado abandonado, mas sem ferimentos.'),
+(7, 'Av. Sargento Hermínio, 900 - Fortaleza - CE',
+ '2026-11-01', 'Beatriz Nogueira e Thiago Vasconcelos',
+ 'Gato dócil encontrado dentro de caixa de papelão.'),
 
-(2, 'Avenida Central, 200 - Quixadá - CE',
- '2026-11-03', 'Mariana Costa e Lucas Ferreira',
- 'Animal apresentava sinais de infecção.'),
+(8, 'Rua José de Alencar, 140 - Quixadá - CE',
+ '2026-11-04', 'Mariana Costa',
+ 'Cadela encontrada vagando próximo à rodoviária.'),
 
-(3, 'Rua do Comércio, 50 - Fortaleza - CE',
- '2026-09-20', 'Pedro Henrique',
- 'Animal encontrado em situação de abandono.'),
+(9, 'Av. Padre Cícero, 2100 - Juazeiro do Norte - CE',
+ '2026-11-13', 'Camila Torres',
+ 'Filhote magro com secreção nos olhos.'),
 
-(4, 'Rua São José, 80 - Sobral - CE',
- '2026-10-01', 'Mariana Alves',
- 'Animal encontrado com problemas de saúde.'),
+(10, 'Rua Barão do Rio Branco, 750 - Fortaleza - CE',
+ '2026-10-10', 'Diego Cavalcante',
+ 'Cão adulto abandonado amarrado a um poste.'),
 
-(5, 'Rua das Acácias, 40 - Fortaleza - CE',
- '2026-10-15', 'Pedro Henrique e Carlos Mendes',
- 'Animal encontrado próximo a uma praça.');
+(11, 'Rua 13 de Maio, 320 - Fortaleza - CE',
+ '2026-11-05', 'Beatriz Nogueira',
+ 'Cadela saudável encontrada perdida sem identificação.'),
 
+(12, 'Rua São José, 500 - Juazeiro do Norte - CE',
+ '2026-11-25', 'Camila Torres',
+ 'Gata assustada resgatada de telhado.'),
 
--- =====================================================
--- 13. VACINACAO
--- =====================================================
+(13, 'Av. Beira Mar, 1500 - Fortaleza - CE',
+ '2026-11-18', 'Carlos Mendes e Thiago Vasconcelos',
+ 'Cão mancando bastante da pata traseira direita.'),
+
+(14, 'Av. Mister Hull, 3400 - Fortaleza - CE',
+ '2026-11-05', 'Beatriz Nogueira',
+ 'Gata resgatada da via após atropelamento.');
+
 
 INSERT INTO vacinacao
 (id_animal, id_item, data_aplicacao, data_proxima_dose, aplicador)
 VALUES
-(1, 1, '2026-11-05', '2027-11-05',
- 'Dra. Camila Ribeiro'),
-
-(1, 2, '2026-11-05', '2027-11-05',
- 'Dra. Camila Ribeiro'),
-
-(2, 3, '2026-11-08', '2026-12-08',
- 'Dr. João Pedro'),
-
-(3, 1, '2026-09-25', NULL,
- 'Dra. Camila Ribeiro'),
-
-(6, 2, '2026-10-10', '2027-10-10',
- 'Dra. Mariana Alves');
+(7, 1, '2026-11-09', '2027-11-09', 'Dr. Rafael Sampaio'),
+(7, 3, '2026-11-09', '2027-11-09', 'Dr. Rafael Sampaio'),
+(8, 1, '2026-11-11', '2027-11-11', 'Dr. João Pedro'),
+(8, 9, '2026-11-11', '2026-12-11', 'Dr. João Pedro'),
+(10, 2, '2026-10-20', '2027-10-20', 'Dra. Camila Ribeiro'),
+(11, 1, '2026-11-15', '2027-11-15', 'Dr. Rafael Sampaio');
 
 
--- =====================================================
--- 14. MEDICAMENTO_ADMINISTRADO
--- =====================================================
 
 INSERT INTO medicamento_administrado
 (id_animal, id_item, dosagem, frequencia, data_inicio, data_termino)
 VALUES
-(2, 4, '5 ml', 'Uma vez ao dia',
- '2026-11-06', '2026-11-13'),
+(7, 7, '1 comprimido', 'Dose única', '2026-11-02', '2026-11-02'),
+(8, 8, '1 tablete mastigável', 'Dose única', '2026-11-05', '2026-11-05'),
+(9, 10, '2 gotas em cada olho', 'A cada 8 horas', '2026-11-14', '2026-11-24'),
+(9, 7, '1/2 comprimido', 'Dose única', '2026-11-14', '2026-11-14'),
+(13, 6, '2 ml', 'Uma vez ao dia', '2026-11-19', '2026-11-26'),
+(14, 6, '1,5 ml', 'A cada 12 horas', '2026-11-05', '2026-11-06');
 
-(2, 5, '2 ml', 'A cada 12 horas',
- '2026-11-06', '2026-11-12'),
-
-(4, 6, '1 ml', 'Uma vez ao dia',
- '2026-10-05', '2026-10-10'),
-
-(5, 4, '3 ml', 'Uma vez ao dia',
- '2026-10-16', '2026-10-23');
-
-
--- =====================================================
--- 15. RESPONSAVEL_TEMPORARIO
--- =====================================================
 
 INSERT INTO responsavel_temporario
 (id_animal, id_adotante, id_organizacao, data_inicio, data_encerramento)
 VALUES
-(5, 1, NULL, '2026-10-20', '2026-11-05'),
+(7, 6, NULL, '2026-11-02', '2026-11-10'),
+(9, NULL, 5, '2026-11-13', NULL),
+(11, 9, NULL, '2026-11-06', '2026-11-16'),
+(13, NULL, 4, '2026-11-18', NULL);
 
-(1, NULL, 1, '2026-11-01', NULL),
 
-(2, NULL, 2, '2026-11-03', NULL);
-
-
--- =====================================================
--- 16. TRANSFERENCIA
--- =====================================================
 
 INSERT INTO transferencia
 (id_animal, id_abrigo_origem, id_abrigo_destino,
  responsavel_origem, responsavel_destino, data_transferencia)
 VALUES
-(2, 1, 2, 'Carlos Mendes', 'Mariana Costa',
- '2026-11-03'),
-
-(5, 3, 1, 'Mariana Costa', 'Pedro Henrique',
- '2026-10-18'),
-
-(1, 2, 1, 'Lucas Ferreira', 'Ana Paula Souza',
- '2026-11-02');
+(11, 1, 4, 'Ana Paula Souza', 'Beatriz Nogueira', '2026-11-16'),
+(13, 4, 1, 'Thiago Vasconcelos', 'Carlos Mendes', '2026-11-19'),
+(8, 3, 2, 'Larissa Monteiro', 'Mariana Costa', '2026-11-08');
 
 
--- =====================================================
--- 17. ATENDIMENTO_VETERINARIO
--- =====================================================
 
 INSERT INTO atendimento_veterinario
 (id_animal, id_veterinario, data_atendimento,
  motivo, avaliacao_clinica, diagnostico)
 VALUES
-(1, 1, '2026-11-05',
- 'Avaliação de rotina',
- 'Animal em boas condições físicas.',
+(7, 4, '2026-11-09',
+ 'Check-up e imunização',
+ 'Mucosas coradas, peso ideal e sem parasitas.',
  'Animal saudável.'),
 
-(2, 2, '2026-11-06',
- 'Problemas de saúde',
- 'Apresentava sinais de infecção.',
- 'Infecção em tratamento.'),
+(8, 2, '2026-11-11',
+ 'Avaliação pré-adoção',
+ 'Bom estado geral, já castrada.',
+ 'Apta para adoção.'),
 
-(3, 1, '2026-09-25',
+(9, 5, '2026-11-14',
+ 'Infecção ocular e baixo peso',
+ 'Hiperemia conjuntival bilateral e desidratação leve.',
+ 'Conjuntivite bacteriana e desnutrição leve.'),
+
+(10, 1, '2026-10-20',
  'Avaliação antes da adoção',
- 'Animal saudável e ativo.',
+ 'Cão vigoroso, exames laboratoriais normais.',
  'Apto para adoção.'),
 
-(4, 3, '2026-10-10',
- 'Complicações de saúde',
- 'Quadro clínico grave.',
- 'Complicações clínicas.');
+(13, 4, '2026-11-19',
+ 'Claudicação aguda em membro posterior',
+ 'Dor à palpação e edema no fêmur direito.',
+ 'Fratura fechada em membro posterior direito.'),
 
- 
--- =====================================================
--- 18. PROCEDIMENTO
--- =====================================================
+(14, 4, '2026-11-05',
+ 'Emergência por trauma automobilístico',
+ 'Hipotermia, choque hipovolêmico e hemorragia interna.',
+ 'Politraumatismo grave.');
+
+
 
 INSERT INTO procedimento
 (id_atendimento, tipo, descricao)
 VALUES
-(1, 'Exame clínico',
- 'Avaliação geral do estado de saúde.'),
+(5, 'Vacinação', 'Aplicação de antirrábica e tríplice felina.'),
+(6, 'Exame clínico', 'Triagem clínica completa para adoção.'),
+(7, 'Limpeza ocular e prescrição', 'Higienização com soro fisiológico e início de colírio antibiótico.'),
+(8, 'Exame clínico', 'Avaliação geral e reforço vacinal V10.'),
+(9, 'Radiografia e imobilização', 'Raio-X do membro posterior e colocação de tala.'),
+(10, 'Atendimento de emergência', 'Fluidoterapia intravenosa e estabilização térmica.'),
+(10, 'Ultrassonografia FAST', 'Avaliação rápida de hemorragia abdominal.');
 
-(1, 'Vacinação',
- 'Aplicação de vacina antirrábica.'),
-
-(2, 'Tratamento medicamentoso',
- 'Administração de medicamentos para infecção.'),
-
-(3, 'Exame clínico',
- 'Avaliação das condições de saúde antes da adoção.'),
-
-(4, 'Atendimento de emergência',
- 'Procedimentos realizados durante atendimento de emergência.');
-
-
--- =====================================================
--- 19. REENCONTRO
--- =====================================================
 
 INSERT INTO reencontro
 (id_animal, nome_tutor_original, data_evento, documentacao_evidencia)
 VALUES
-(5, 'Antônio Ferreira', '2026-11-06',
- 'Fotografias antigas e documentos apresentados pelo tutor.');
+(12, 'Sônia Maria Duarte', '2026-11-27',
+ 'Carteira de vacinação antiga com número de microchip e fotos.');
 
 
--- =====================================================
--- 20. OBITO
--- =====================================================
 
 INSERT INTO obito
 (id_animal, data_obito, causa_mortis, responsavel_registro)
 VALUES
-(4, '2026-10-12',
- 'Complicações decorrentes de problemas de saúde.',
- 'Dra. Mariana Alves');
-
+(14, '2026-11-06',
+ 'Choque hipovolêmico e hemorragia interna decorrentes de atropelamento.',
+ 'Dr. Rafael Sampaio');
