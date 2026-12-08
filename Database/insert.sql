@@ -1,13 +1,3 @@
-
--- =====================================================
--- POVOAMENTO DO BANCO: PROTECAO ANIMAL
--- =====================================================
-
-
--- =====================================================
--- 1. ORGANIZACAO
--- =====================================================
-
 INSERT INTO organizacao
 (nome, cnpj, email, telefone, endereco, ativa)
 VALUES
@@ -24,9 +14,6 @@ VALUES
  'Rua Principal, 80 - Sobral - CE', TRUE);
 
 
--- =====================================================
--- 2. USUARIO
--- =====================================================
 
 INSERT INTO usuario
 (nome, cpf, email, senha, tipo_perfil, data_nascimento, id_organizacao)
@@ -52,10 +39,6 @@ VALUES
  '2000-02-12', 2);
 
 
--- =====================================================
--- 3. ADOTANTE
--- =====================================================
-
 INSERT INTO adotante
 (nome, cpf, data_nascimento, email, telefone, espaco_disponivel)
 VALUES
@@ -76,9 +59,6 @@ VALUES
  '(85) 99999-1004', 'Casa com quintal');
 
 
--- =====================================================
--- 4. ABRIGO
--- =====================================================
 
 INSERT INTO abrigo
 (nome, endereco, capacidade_maxima, contato, id_organizacao)
@@ -96,9 +76,6 @@ VALUES
  40, '(88) 3333-3001', 3);
 
 
--- =====================================================
--- 5. VETERINARIO
--- =====================================================
 
 INSERT INTO veterinario
 (nome, crmv, uf_crmv, telefone, email, ativo)
@@ -112,10 +89,6 @@ VALUES
 ('Dra. Mariana Alves', '34567', 'CE',
  '(88) 98888-1003', 'mariana@vet.com', TRUE);
 
-
--- =====================================================
--- 6. CATALOGO_SAUDE
--- =====================================================
 
 INSERT INTO catalogo_saude
 (nome, tipo, fabricante, restricoes_uso, ativo)
@@ -138,10 +111,6 @@ VALUES
 ('Anti-inflamatório Veterinário', 'Medicamento',
  'Pet Saúde', 'Utilizar sob orientação veterinária', TRUE);
 
-
--- =====================================================
--- 7. ANIMAL
--- =====================================================
 
 INSERT INTO animal
 (especie, raca, sexo, castrado, idade_aproximada,
@@ -173,10 +142,6 @@ VALUES
  'Saudável e vacinada', NULL, NULL, 2);
 
 
--- =====================================================
--- 8. SOLICITACAO_ADOCAO
--- =====================================================
-
 INSERT INTO solicitacao_adocao
 (id_adotante, id_animal, data_registro, situacao, observacoes)
 VALUES
@@ -193,10 +158,6 @@ VALUES
  'Adotante aprovado para adoção.');
 
 
--- =====================================================
--- 9. HISTORICO_SOLICITACAO_ADOCAO
--- =====================================================
-
 INSERT INTO historico_solicitacao_adocao
 (id_solicitacao, situacao_anterior, nova_situacao, data_hora)
 VALUES
@@ -209,10 +170,6 @@ VALUES
 (4, 'pendente', 'aprovada', '2026-10-21 15:30:00');
 
 
--- =====================================================
--- 10. ADOCAO
--- =====================================================
-
 INSERT INTO adocao
 (id_animal, id_adotante, id_solicitacao, data_adocao)
 VALUES
@@ -221,9 +178,6 @@ VALUES
 (6, 4, 4, '2026-10-25');
 
 
--- =====================================================
--- 11. HISTORICO_SITUACAO
--- =====================================================
 
 INSERT INTO historico_situacao
 (id_animal, situacao_anterior, nova_situacao, data_hora, observacoes)
@@ -243,10 +197,6 @@ VALUES
 (6, 'disponível para adoção', 'adotado',
  '2026-10-25 14:00:00', 'Adoção concluída.');
 
-
--- =====================================================
--- 12. RESGATE
--- =====================================================
 
 INSERT INTO resgate
 (id_animal, endereco, data_resgate, responsaveis_envolvidos, condicoes_iniciais)
@@ -272,10 +222,6 @@ VALUES
  'Animal encontrado próximo a uma praça.');
 
 
--- =====================================================
--- 13. VACINACAO
--- =====================================================
-
 INSERT INTO vacinacao
 (id_animal, id_item, data_aplicacao, data_proxima_dose, aplicador)
 VALUES
@@ -295,10 +241,6 @@ VALUES
  'Dra. Mariana Alves');
 
 
--- =====================================================
--- 14. MEDICAMENTO_ADMINISTRADO
--- =====================================================
-
 INSERT INTO medicamento_administrado
 (id_animal, id_item, dosagem, frequencia, data_inicio, data_termino)
 VALUES
@@ -315,9 +257,6 @@ VALUES
  '2026-10-16', '2026-10-23');
 
 
--- =====================================================
--- 15. RESPONSAVEL_TEMPORARIO
--- =====================================================
 
 INSERT INTO responsavel_temporario
 (id_animal, id_adotante, id_organizacao, data_inicio, data_encerramento)
@@ -328,10 +267,6 @@ VALUES
 
 (2, NULL, 2, '2026-11-03', NULL);
 
-
--- =====================================================
--- 16. TRANSFERENCIA
--- =====================================================
 
 INSERT INTO transferencia
 (id_animal, id_abrigo_origem, id_abrigo_destino,
@@ -346,10 +281,6 @@ VALUES
 (1, 2, 1, 'Lucas Ferreira', 'Ana Paula Souza',
  '2026-11-02');
 
-
--- =====================================================
--- 17. ATENDIMENTO_VETERINARIO
--- =====================================================
 
 INSERT INTO atendimento_veterinario
 (id_animal, id_veterinario, data_atendimento,
@@ -375,10 +306,6 @@ VALUES
  'Quadro clínico grave.',
  'Complicações clínicas.');
 
- 
--- =====================================================
--- 18. PROCEDIMENTO
--- =====================================================
 
 INSERT INTO procedimento
 (id_atendimento, tipo, descricao)
@@ -398,11 +325,6 @@ VALUES
 (4, 'Atendimento de emergência',
  'Procedimentos realizados durante atendimento de emergência.');
 
-
--- =====================================================
--- 19. REENCONTRO
--- =====================================================
-
 INSERT INTO reencontro
 (id_animal, nome_tutor_original, data_evento, documentacao_evidencia)
 VALUES
@@ -410,14 +332,9 @@ VALUES
  'Fotografias antigas e documentos apresentados pelo tutor.');
 
 
--- =====================================================
--- 20. OBITO
--- =====================================================
-
 INSERT INTO obito
 (id_animal, data_obito, causa_mortis, responsavel_registro)
 VALUES
 (4, '2026-10-12',
  'Complicações decorrentes de problemas de saúde.',
  'Dra. Mariana Alves');
-
