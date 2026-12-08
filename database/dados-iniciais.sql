@@ -92,5 +92,11 @@ VALUES
 (4, 4, 'Rua do Comercio, Quixada - CE', '2025-01-05', 'Mariana Rocha', 'Debilitado'),
 (5, 5, 'Rodovia CE-060, Quixada - CE', '2025-03-01', 'Pedro Costa e equipe', 'Encontrado sozinho'),
 (6, 6, 'Bairro Centro, Quixada - CE', '2025-03-10', 'Ana Paula e voluntarios', 'Sem ferimentos aparentes');
-INSERT INTO vacinacao
+NSERT INTO vacinacao
 (id_vacinacao, id_animal, id_item, data_aplicacao, data_proxima_dose, aplicador)
+VALUES
+(1, 1, 1, '2025-01-20', NULL, 'Dra. Camila Ribeiro'),
+(2, 1, 2, '2025-01-20', '2026-01-20', 'Dra. Camila Ribeiro'),
+(3, 2, 3, '2025-02-20', '2026-02-20', 'Dr. Felipe Andrade'),
+(4, 2, 1, '2025-02-20', NULL, 'Dr. Felipe Andrade'),
+(5, 6, 2, '2025-03-18', '2026-03-18', 'Dra. Camila Ribeiro');
