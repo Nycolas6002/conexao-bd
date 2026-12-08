@@ -3,7 +3,7 @@
 1. Python
 2. Jupyter Notebook
 3. `ipykernel` (caso deseje executar os códigos no VS Code)
-4. Ter um banco de dados definido e executando no PostgreSQL
+4. Ter um banco de dados definido e executando no PostgreSQL (com pgAdmin 4 instalado)
 
 # Passo a passo
 
@@ -46,18 +46,59 @@
    pip install -r requirements.txt
    ```
 
+## Configurando e populando o banco de dados
+
+Antes de executar os notebooks CRUD, é necessário criar o banco de dados, construir suas tabelas e inserir os dados iniciais.
+
+Nesta etapa, será utilizado o **pgAdmin 4**, uma ferramenta gráfica para administrar bancos de dados PostgreSQL, disponível para Windows, Linux e macOS.
+
+### 1. Acessando o PostgreSQL pelo pgAdmin
+
+1. Abra o **pgAdmin 4**.
+2. No painel esquerdo, expanda **Servers**.
+3. Selecione o servidor PostgreSQL instalado na sua máquina.
+4. Caso seja solicitado, informe a senha definida durante a instalação do PostgreSQL.
+
+### 2. Criando o banco de dados
+
+1. Clique com o botão direito em **Databases**.
+2. Selecione **Create → Database**.
+3. No campo **Database**, informe: `protecao_animal`.
+4. Clique em **Save**.
+
+### 3. Criando a estrutura do banco
+
+1. No painel esquerdo, selecione o banco de dados `protecao_animal`.
+2. Clique com o botão direito sobre ele e selecione **Query Tool**.
+3. Abra o arquivo SQL responsável pela criação das tabelas (`estrutura.sql`).
+4. Copie todo o conteúdo do arquivo e cole na janela do **Query Tool**.
+5. Se o arquivo possuir a instrução `CREATE DATABASE protecao_animal;`, remova ou comente essa linha, pois o banco já foi criado anteriormente.
+6. Execute o script clicando no botão **Execute** (ícone de raio) ou pressionando `F5`.
+7. Verifique se a execução foi concluída sem erros.
+
+### 4. Inserindo os dados iniciais
+
+Após criar as tabelas, é necessário popular o banco com os dados iniciais.
+
+1. Ainda no **Query Tool**, abra o arquivo SQL responsável pela inserção dos dados (`dados_iniciais.sql`).
+2. Copie todo o conteúdo do arquivo e cole na janela do **Query Tool**.
+3. Execute o script utilizando o botão **Execute** ou pressionando `F5`.
+4. Verifique se a execução foi concluída sem erros.
+
+> **Importante:** execute primeiro o script de estrutura e depois o script de inserção de dados. Os arquivos de inserção devem ser executados em um banco vazio para evitar duplicações ou conflitos com registros já existentes.
+
 ## Conectando com o BD
 
 1. Crie um arquivo `.env` e insira as credenciais do seu banco de dados:
 
    ```env
    DB_HOST=localhost
-   DB_NAME=fbd-conexao
+   DB_NAME=protecao_animal
    DB_USER=postgres
    DB_PASS=root
    ```
 
-   > Ajuste `DB_NAME` e `DB_PASS` conforme o nome e a senha do seu banco de dados local.
+   > Ajuste `DB_NAME`, `DB_USER` e `DB_PASS` conforme o nome, usuário e senha configurados no seu PostgreSQL local.
 
 2. Garanta que o `.env` esteja no arquivo `.gitignore`, para que suas credenciais não sejam expostas ao subir para o GitHub.
 
