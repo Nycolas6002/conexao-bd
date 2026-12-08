@@ -1,15 +1,3 @@
-
-
-CREATE DATABASE protecao_animal;
-
--- Depois de criar o banco, conecte-se a ele no pgAdmin
--- e execute o restante deste arquivo.
-
-
-
--- 1. ORGANIZACOES DE PROTECAO ANIMAL
-
-
 CREATE TABLE organizacao (
     id_organizacao SERIAL PRIMARY KEY,
     nome VARCHAR(150) NOT NULL,
@@ -19,11 +7,6 @@ CREATE TABLE organizacao (
     endereco TEXT,
     ativa BOOLEAN NOT NULL
 );
-
-
-
--- 2. USUARIOS QUE OPERAM O SISTEMA
-
 
 
 CREATE TABLE usuario (
@@ -37,11 +20,6 @@ CREATE TABLE usuario (
     id_organizacao INTEGER REFERENCES organizacao(id_organizacao)
 );
 
-
-
--- 3. INTERESSADOS E ADOTANTES
-
-
 CREATE TABLE adotante (
     id_adotante SERIAL PRIMARY KEY,
     nome VARCHAR(150) NOT NULL,
@@ -53,10 +31,6 @@ CREATE TABLE adotante (
 );
 
 
-
--- 4. ABRIGOS E LOCAIS DE ACOLHIMENTO
-
-
 CREATE TABLE abrigo (
     id_abrigo SERIAL PRIMARY KEY,
     nome VARCHAR(150) NOT NULL,
@@ -66,11 +40,6 @@ CREATE TABLE abrigo (
     id_organizacao INTEGER REFERENCES organizacao(id_organizacao)
 );
 
-
--- =====================================================
--- 5. ANIMAIS
--- RF03 / RN03 / RN04 / RN05 / RN06
--- =====================================================
 
 CREATE TABLE animal (
     id_animal SERIAL PRIMARY KEY,
@@ -88,10 +57,6 @@ CREATE TABLE animal (
 );
 
 
--- =====================================================
--- 6. MEDICOS VETERINARIOS
--- RF05 / RF16
--- =====================================================
 
 CREATE TABLE veterinario (
     id_veterinario SERIAL PRIMARY KEY,
@@ -104,10 +69,6 @@ CREATE TABLE veterinario (
 );
 
 
--- =====================================================
--- 7. CATALOGO DE VACINAS E MEDICAMENTOS
--- RF20
--- =====================================================
 
 CREATE TABLE catalogo_saude (
     id_item SERIAL PRIMARY KEY,
@@ -119,10 +80,6 @@ CREATE TABLE catalogo_saude (
 );
 
 
--- =====================================================
--- 8. SOLICITACOES DE ADOCAO
--- RF07 / RN11 / RN12
--- =====================================================
 
 CREATE TABLE solicitacao_adocao (
     id_solicitacao SERIAL PRIMARY KEY,
@@ -134,10 +91,6 @@ CREATE TABLE solicitacao_adocao (
 );
 
 
--- =====================================================
--- 9. HISTORICO DAS SOLICITACOES DE ADOCAO
--- RN12
--- =====================================================
 
 CREATE TABLE historico_solicitacao_adocao (
     id_historico SERIAL PRIMARY KEY,
@@ -149,10 +102,6 @@ CREATE TABLE historico_solicitacao_adocao (
 );
 
 
--- =====================================================
--- 10. ADOCOES CONCLUIDAS
--- RF08 / RN13 / RN14 / RN15
--- =====================================================
 
 CREATE TABLE adocao (
     id_adocao SERIAL PRIMARY KEY,
@@ -164,11 +113,6 @@ CREATE TABLE adocao (
 );
 
 
--- =====================================================
--- 11. HISTORICO DE MUDANCAS DE SITUACAO
--- RF09 / RF10 / RN08
--- =====================================================
-
 CREATE TABLE historico_situacao (
     id_historico SERIAL PRIMARY KEY,
     id_animal INTEGER NOT NULL REFERENCES animal(id_animal),
@@ -178,11 +122,6 @@ CREATE TABLE historico_situacao (
     observacoes TEXT
 );
 
-
--- =====================================================
--- 12. RESGATES
--- RF11
--- =====================================================
 
 CREATE TABLE resgate (
     id_resgate SERIAL PRIMARY KEY,
@@ -194,11 +133,6 @@ CREATE TABLE resgate (
 );
 
 
--- =====================================================
--- 13. VACINACOES
--- RF12 / RN09
--- =====================================================
-
 CREATE TABLE vacinacao (
     id_vacinacao SERIAL PRIMARY KEY,
     id_animal INTEGER NOT NULL REFERENCES animal(id_animal),
@@ -208,11 +142,6 @@ CREATE TABLE vacinacao (
     aplicador VARCHAR(150)
 );
 
-
--- =====================================================
--- 14. MEDICAMENTOS ADMINISTRADOS
--- RF13 / RN09 / RN16
--- =====================================================
 
 CREATE TABLE medicamento_administrado (
     id_administracao SERIAL PRIMARY KEY,
@@ -225,10 +154,6 @@ CREATE TABLE medicamento_administrado (
 );
 
 
--- =====================================================
--- 15. RESPONSAVEIS TEMPORARIOS
--- RF14 / RN03
--- =====================================================
 
 CREATE TABLE responsavel_temporario (
     id_responsabilidade SERIAL PRIMARY KEY,
@@ -240,10 +165,6 @@ CREATE TABLE responsavel_temporario (
 );
 
 
--- =====================================================
--- 16. TRANSFERENCIAS ENTRE LOCAIS OU RESPONSAVEIS
--- RF15
--- =====================================================
 
 CREATE TABLE transferencia (
     id_transferencia SERIAL PRIMARY KEY,
@@ -255,11 +176,6 @@ CREATE TABLE transferencia (
     data_transferencia DATE NOT NULL
 );
 
-
--- =====================================================
--- 17. ATENDIMENTOS VETERINARIOS
--- RF16 / RN09
--- =====================================================
 
 CREATE TABLE atendimento_veterinario (
     id_atendimento SERIAL PRIMARY KEY,
@@ -273,10 +189,6 @@ CREATE TABLE atendimento_veterinario (
 );
 
 
--- =====================================================
--- 18. PROCEDIMENTOS VETERINARIOS
--- RF16
--- =====================================================
 
 CREATE TABLE procedimento (
     id_procedimento SERIAL PRIMARY KEY,
@@ -287,10 +199,6 @@ CREATE TABLE procedimento (
 );
 
 
--- =====================================================
--- 19. REENCONTROS COM TUTORES ORIGINAIS
--- RF17
--- =====================================================
 
 CREATE TABLE reencontro (
     id_reencontro SERIAL PRIMARY KEY,
@@ -301,10 +209,6 @@ CREATE TABLE reencontro (
 );
 
 
--- =====================================================
--- 20. OBITOS
--- RF18
--- =====================================================
 
 CREATE TABLE obito (
     id_obito SERIAL PRIMARY KEY,
@@ -314,26 +218,5 @@ CREATE TABLE obito (
     responsavel_registro VARCHAR(150)
 );
 
-
--- =====================================================
--- 21. CONSULTA DE ANIMAIS DISPONIVEIS PARA ADOCAO
--- RF19
--- =====================================================
-
-CREATE VIEW animais_disponiveis AS
-SELECT
-    a.id_animal,
-    a.especie,
-    a.raca,
-    a.sexo,
-    a.idade_aproximada,
-    a.castrado,
-    a.estado_saude,
-    ab.nome AS nome_abrigo,
-    ab.endereco AS endereco_abrigo
-FROM animal a
-LEFT JOIN abrigo ab
-    ON a.id_abrigo = ab.id_abrigo
-WHERE a.situacao = 'disponível para adoção';
 
 
